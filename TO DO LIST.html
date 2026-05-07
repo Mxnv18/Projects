@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Colorful To-Do List</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(270deg, #ff9a9e, #a18cd1, #fbc2eb, #fad0c4);
+    background-size: 800% 800%;
+    animation: gradientBG 12s ease infinite;
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% }
+    50% { background-position: 100% }
+    100% { background-position: 0% }
+}
+
+.container {
+    width: 420px;
+    padding: 30px;
+    border-radius: 25px;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(18px);
+    box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+    text-align: center;
+    color: white;
+}
+
+h2 {
+    margin-bottom: 20px;
+    font-size: 28px;
+}
+
+.input-area {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+input {
+    flex: 1;
+    padding: 12px;
+    border-radius: 10px;
+    border: none;
+    outline: none;
+}
+
+button {
+    padding: 12px 16px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    color: white;
+    background: linear-gradient(45deg, #36d1dc, #5b86e5);
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+button:active {
+    transform: scale(0.95);
+}
+
+ul {
+    margin-top: 10px;
+}
+
+li {
+    list-style: none;
+    padding: 14px;
+    margin-top: 10px;
+    border-radius: 12px;
+    background: linear-gradient(45deg, #ffecd2, #fcb69f);
+    color: #333;
+    font-weight: 500;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: 0.3s;
+}
+
+li:hover {
+    transform: scale(1.03);
+}
+
+.completed {
+    text-decoration: line-through;
+    background: linear-gradient(45deg, #a1ffce, #faffd1);
+}
+
+.delete-btn {
+    background: #ff4b5c;
+    border: none;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.delete-btn:hover {
+    background: #c0392b;
+}
+
+#clearAll {
+    margin-top: 20px;
+    width: 100%;
+    background: linear-gradient(45deg, #ff416c, #ff4b2b);
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+    <h2>✨ My To-Do List</h2>
+
+    <div class="input-area">
+        <input type="text" id="taskInput" placeholder="Enter your task...">
+        <button id="addBtn">Add</button>
+    </div>
+
+    <ul id="taskList"></ul>
+
+    <button id="clearAll">Clear All</button>
+</div>
+
+<script>
+const addBtn = document.getElementById("addBtn");
+const clearBtn = document.getElementById("clearAll");
+const input = document.getElementById("taskInput");
+const list = document.getElementById("taskList");
+
+// Add task
+addBtn.addEventListener("click", addTask);
+
+// Enter key support
+input.addEventListener("keypress", function(e){
+    if(e.key === "Enter") addTask();
+});
+
+function addTask() {
+    const task = input.value.trim();
+
+    if (task === "") {
+        alert("Enter a task!");
+        return;
+    }
+
+    const li = document.createElement("li");
+
+    const span = document.createElement("span");
+    span.textContent = task;
+
+    const delBtn = document.createElement("button");
+    delBtn.textContent = "X";
+    delBtn.classList.add("delete-btn");
+
+    li.appendChild(span);
+    li.appendChild(delBtn);
+    list.appendChild(li);
+
+    input.value = "";
+
+    // Mark complete
+    span.addEventListener("click", () => {
+        li.classList.toggle("completed");
+    });
+
+    // Delete task
+    delBtn.addEventListener("click", () => {
+        li.remove();
+    });
+}
+
+// Clear all
+clearBtn.addEventListener("click", () => {
+    list.innerHTML = "";
+});
+</script>
+
+</body>
+</html>
